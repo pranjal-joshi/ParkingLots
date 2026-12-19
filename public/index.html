@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<title>Imperia Parking</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f3a5f'/><text x='50' y='72' font-size='64' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>P</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top"><h1>🅿️ Imperia Parking</h1></header>
+
+<main>
+  <!-- Owner's own lot(s), shown once this phone knows them -->
+  <section id="mine"></section>
+
+  <!-- Guest parking -->
+  <section class="panel">
+    <h2>🚗 Parking for your guest</h2>
+    <div id="freeList"></div>
+  </section>
+
+  <button id="ownerBtn" class="big-link">🔑 I own a parking spot</button>
+
+  <button id="mapBtn" class="big-link">🗺️ See all parking on map</button>
+
+  <section id="mapSection" hidden>
+    <input id="search" type="search" placeholder="🔍 Type lot or flat, e.g. O-12 or A-907" autocomplete="off">
+    <div class="legend">
+      <span><i class="sw s-vacant"></i>Free</span>
+      <span><i class="sw s-booked"></i>Booked</span>
+      <span><i class="sw s-occupied"></i>Not free</span>
+    </div>
+    <div class="map-wrap" id="mapWrap"><svg id="map" role="img" aria-label="Parking map"></svg></div>
+    <div class="zoom">
+      <button class="btn" id="zoomOut">➖ Smaller</button>
+      <button class="btn" id="zoomIn">➕ Bigger</button>
+    </div>
+    <p class="hint">Tap any box to see the owner's phone number.</p>
+  </section>
+</main>
+
+<div id="tip" class="tip" hidden></div>
+<div id="sheetBackdrop" class="backdrop" hidden></div>
+<section id="sheet" class="sheet" role="dialog" aria-modal="true" hidden>
+  <button class="close" id="sheetClose" aria-label="Close">✕</button>
+  <div id="sheetBody"></div>
+</section>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
