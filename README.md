@@ -19,17 +19,17 @@ npm run dev           # http://localhost:8788
 npx wrangler login
 npx wrangler d1 create parking            # copy the database_id into wrangler.toml
 npm run db:remote                          # create tables in the cloud DB
-npx wrangler pages project create society-parking --production-branch main
-npm run deploy                             # prints https://society-parking.pages.dev
+npx wrangler pages project create imperia-parking --production-branch main
+npm run deploy                             # prints https://imperia-parking.pages.dev
 ```
 Optional secrets: the committee uses ADMIN_KEY to reset a lot. PIN_SALT is set once, before anyone registers.
 ```
-npx wrangler pages secret put ADMIN_KEY --project-name society-parking
-npx wrangler pages secret put PIN_SALT  --project-name society-parking
+npx wrangler pages secret put ADMIN_KEY --project-name imperia-parking
+npx wrangler pages secret put PIN_SALT  --project-name imperia-parking
 ```
 Reset a lot (forgotten PIN or wrong claim):
 ```
-curl -X POST https://society-parking.pages.dev/api/admin/reset -H 'content-type: application/json' \
+curl -X POST https://imperia-parking.pages.dev/api/admin/reset -H 'content-type: application/json' \
   -d '{"id":"O-11","key":"<ADMIN_KEY>"}'
 ```
 

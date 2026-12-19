@@ -1,11 +1,11 @@
 {
-  "name": "society-parking",
+  "name": "imperia-parking",
   "private": true,
   "scripts": {
     "db:local": "wrangler d1 execute parking --local --file=schema.sql",
     "dev": "wrangler pages dev public --port 8788",
     "db:remote": "wrangler d1 execute parking --remote --file=schema.sql",
-    "deploy": "wrangler pages deploy public --project-name society-parking"
+    "deploy": "wrangler pages deploy public --project-name imperia-parking"
   },
   "devDependencies": { "wrangler": "^4" }
 }

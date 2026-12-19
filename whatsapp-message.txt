@@ -1,0 +1,25 @@
+🅿️ *Imperia Parking – for Guests*
+
+Guest coming and no place to park? 🚗
+Use empty parking of neighbours who are out.
+
+👉 Open: https://imperia-parking.pages.dev
+(no app, no login)
+
+*If your parking is empty* 🔑
+1. Tap *"I own a parking spot"*
+2. Type your parking number (example: O-12)
+3. Type flat no, mobile, and make a 4-number PIN (only once)
+4. Tap *"Set my parking free"* and choose till when
+Back home? Tap *"I am back"* ✅
+
+*If your guest needs parking* 🚗
+1. Open the link
+2. Tap a *green* parking → *Book*
+3. Choose how long → done ✅
+4. Tap *"Tell the owner on WhatsApp"*
+
+🟢 Green = Free   🟠 Orange = Booked   🔴 Red = Not free
+
+When the time is over, the parking becomes free again by itself.
+Please share your parking when you go out 🙏
