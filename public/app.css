@@ -124,3 +124,11 @@ main { max-width: 640px; margin: 0 auto; padding: 14px 14px 60px; }
 
 .toast { position: fixed; z-index: 40; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
   background: #1b2430; color: #fff; padding: 16px 22px; border-radius: 14px; font-weight: 700; max-width: 90vw; text-align: center; }
+
+/* ---------- day and time picker ---------- */
+.pick { background: var(--bg); border-radius: 14px; padding: 14px; }
+.days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.days .btn { padding: 10px 4px; font-size: .95rem; background: #fff; border: 2px solid var(--line); }
+.days .btn.sel { background: var(--brand); border-color: var(--brand); color: #fff; }
+#freeDate { width: 100%; margin-top: 10px; font: inherit; font-size: 1.15rem; padding: 12px; min-height: 60px; border-radius: 14px; border: 2px solid #b8c0ca; }
+#freeDate[hidden] { display: none; }

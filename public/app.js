@@ -266,10 +266,29 @@
       <button class="btn btn-green btn-block" data-free="${tonight[1]}">${tonight[0]}</button>
       <button class="btn btn-green btn-block" data-free="${at(23, 1)}">📆 Till tomorrow night</button>
       <button class="btn btn-green btn-block" data-free="${at(23, 7)}">🧳 For 1 week</button>
-      <button class="btn btn-white btn-block" data-act="pick-date">📅 Choose a date</button>
-      <div id="dateBox" hidden><label class="field"><span>Free till which day?</span><input id="freeDate" type="date"></label>
-        <button class="btn btn-green btn-block" data-act="date-save" style="margin-top:10px">✅ Save</button></div>
+      <button class="btn btn-white btn-block" data-act="pick-date">🕐 Choose day and time</button>
+      <div id="dateBox" class="pick" hidden>
+        <b>Which day?</b>
+        <div class="days"><button class="btn" data-day="0">Today</button><button class="btn" data-day="1">Tomorrow</button><button class="btn" data-day="other">Other day</button></div>
+        <input id="freeDate" type="date" aria-label="Which day" hidden>
+        <label class="field"><span>What time?</span><input id="freeTime" type="time"></label>
+        <p class="err" id="pickErr"></p>
+        <button class="btn btn-green btn-block" data-act="date-save" style="margin-top:12px">✅ Save</button></div>
     </div>`;
+  }
+
+  const pickedTime = () => new Date(`${val('#freeDate')}T${val('#freeTime')}`).getTime();
+  // Keep the picker's buttons, message and Save label in step with what is chosen
+  function paintPick() {
+    const day = val('#freeDate'), t = pickedTime();
+    const idx = [0, 1].findIndex(n => localInput(at(12, n)).slice(0, 10) === day);
+    document.querySelectorAll('[data-day]').forEach(x => x.classList.toggle('sel', x.dataset.day === (idx < 0 ? 'other' : String(idx))));
+    $('#freeDate').hidden = idx >= 0;
+    const ok = t > now();
+    $('#pickErr').textContent = ok ? '' : t ? 'This time is already over. Choose a later time.' : 'Choose a day and time.';
+    const save = $('#sheetBody [data-act="date-save"]');
+    save.disabled = !ok;
+    save.textContent = ok ? `✅ Free till ${when(t)}` : '✅ Save';
   }
 
   function ownerView(lot) {
@@ -329,7 +348,9 @@
   async function run(btn, fn) {
     const err = $('#err'); if (err) err.textContent = '';
     btn.disabled = true;
-    try { await fn(); } catch (e) { err ? (err.textContent = e.message) : toast(e.message); }
+    try { await fn(); } catch (e) {
+      if (err) { err.textContent = e.message; err.scrollIntoView({ block: 'center' }); } else toast(e.message);
+    }
     finally { btn.disabled = false; }
   }
   const bookNow = (btn, lot, until) => run(btn, async () => {
@@ -339,7 +360,9 @@
     await load(); bookedDone(lot, until);
   });
   const markFree = (btn, until) => run(btn, async () => {
-    const id = state.openId;
+    const id = state.openId, lot = state.lots[id];
+    if (lot.status === 'booked' && until < lot.booking.until)
+      throw new Error(`A guest has booked till ${when(lot.booking.until)}. Choose a later time, or call them and tap "I am back".`);
     await api('vacant', { id, pin: owners()[id], until });
     closeSheet(); toast(`👍 Thank you! ${id} is free till ${when(until)}`); await load();
   });
@@ -360,6 +383,12 @@
       toast(`Welcome back! ${b.dataset.back} is yours again.`); await load();
     });
 
+    if (b.dataset.day) {
+      const other = b.dataset.day === 'other';
+      $('#freeDate').value = localInput(at(12, other ? 2 : Number(b.dataset.day))).slice(0, 10);
+      return paintPick();
+    }
+
     switch (b.dataset.act) {
       case 'close': return closeSheet();
       case 'wa-owner': return openWhatsApp(state.ownerNum, state.ownerMsg);
@@ -376,16 +405,19 @@
       case 'change-me': store.set('me', {}); return bookView(lot);
       case 'change-time': { const t = $('#timeBox'); t.hidden = !t.hidden; return; }
       case 'pick-date': {
-        const box = $('#dateBox'); box.hidden = false;
-        const d = new Date(now() + 2 * DAY);
-        $('#freeDate').value = d.toISOString().slice(0, 10);
-        $('#freeDate').min = new Date(now()).toISOString().slice(0, 10);
-        return;
+        // Start from about 3 hours ahead, on the next half hour
+        const t = localInput(Math.ceil((now() + 3 * HOUR) / (HOUR / 2)) * (HOUR / 2));
+        $('#dateBox').hidden = false;
+        $('#freeDate').value = t.slice(0, 10);
+        $('#freeDate').min = localInput(now()).slice(0, 10);
+        $('#freeDate').max = localInput(now() + 30 * DAY).slice(0, 10);
+        $('#freeTime').value = t.slice(11);
+        paintPick();
+        return $('#dateBox').scrollIntoView({ behavior: 'smooth', block: 'end' });
       }
       case 'date-save': {
-        const v = val('#freeDate'); if (!v) return;
-        const [y, m, d] = v.split('-').map(Number);
-        return markFree(b, new Date(y, m - 1, d, 23, 0, 0).getTime());
+        const t = pickedTime();
+        return t > now() ? markFree(b, t) : paintPick();
       }
       case 'back': return run(b, async () => {
         await api('occupied', { id, pin }); closeSheet(); toast(`Welcome back! ${id} is yours again.`); await load();
@@ -447,6 +479,7 @@
   });
   // Auto-advance PIN when 4 digits typed
   $('#sheet').addEventListener('input', e => {
+    if (e.target.id === 'freeDate' || e.target.id === 'freeTime') paintPick();
     if (e.target.id === 'pPin' && /^\d{4}$/.test(e.target.value)) $('#sheetBody [data-act="pin-save"]').click();
   });
 
