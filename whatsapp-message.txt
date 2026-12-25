@@ -10,8 +10,9 @@ Use empty parking of neighbours who are out.
 1. Tap *"I own a parking spot"*
 2. Type your parking number (example: O-12)
 3. Type flat no, mobile, and make a 4-number PIN (only once)
-4. Tap *"Set my parking free"* and choose till when
-Back home? Tap *"I am back"* ✅
+4. Tap *"Set my parking free"*
+5. Choose till when: tonight, tomorrow night, 1 week, or tap *"Choose day and time"* 🕐 (example: tomorrow 2:30 PM)
+Back home early? Tap *"I am back"* ✅
 
 *If your guest needs parking* 🚗
 1. Open the link
